@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nos Verbes — Drill</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f4f0;color:#1a1a1a;min-height:100vh;padding:1.5rem 1rem}
+.container{max-width:700px;margin:0 auto}
+.hdr{margin-bottom:1.25rem}
+.hdr h1{font-size:22px;font-weight:500;color:#1a1a1a}
+.hdr p{font-size:13px;color:#666;margin-top:3px}
+.badges{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.gbadge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500}
+.g1{background:#E6F1FB;color:#0C447C}
+.g2{background:#EAF3DE;color:#27500A}
+.g3{background:#FAEEDA;color:#633806}
+.gaux{background:#FBEAF0;color:#72243E}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{border:1px solid #ccc;background:#fff;color:#666;padding:6px 16px;border-radius:8px;cursor:pointer;font-size:13px}
+.tab.on{background:#1a2744;color:#fff;border-color:#1a2744}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.lbl{font-size:12px;color:#666;min-width:44px}
+.btn{border:1px solid #ccc;background:#fff;color:#1a1a1a;padding:6px 13px;border-radius:8px;cursor:pointer;font-size:13px;transition:background 0.12s}
+.btn:hover{background:#f0eeea}
+.btn.on{background:#1a2744;color:#fff;border-color:#1a2744}
+.pbar-wrap{background:#e0ddd8;border-radius:20px;height:6px;margin-bottom:4px}
+.pbar{background:#1a2744;height:6px;border-radius:20px;width:0%;transition:width 0.3s}
+.prow{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:14px}
+.streak{color:#185FA5;font-weight:500}
+.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:1.25rem;margin-bottom:10px}
+.vbig{font-size:28px;font-weight:500;color:#1a1a1a;margin-bottom:2px}
+.ven{font-size:14px;color:#666;margin-bottom:6px}
+.anc{display:inline-block;background:#FAEEDA;color:#633806;font-size:11px;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.use-line{font-size:12px;color:#888;margin-bottom:12px}
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.mc-opt{border:1px solid #ccc;background:#fff;color:#1a1a1a;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px;text-align:left;transition:background 0.12s}
+.mc-opt:hover:not([disabled]){background:#f5f4f0}
+.mc-opt.good{background:#EAF3DE;border-color:#2d7a4f;color:#085041;font-weight:500}
+.mc-opt.bad{background:#FCEBEB;border-color:#c0392b;color:#791F1F}
+.fb{font-size:13px;padding:8px 12px;border-radius:8px;margin-top:8px}
+.fb.good{background:#EAF3DE;color:#085041}
+.fb.bad{background:#FCEBEB;color:#791F1F}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.cc{display:flex;flex-direction:column;gap:3px}
+.cc label{font-size:11px;color:#666}
+.cc input{border:1px solid #ccc;border-radius:8px;padding:7px 9px;font-size:13px;background:#fff;color:#1a1a1a;width:100%;outline:none;transition:border 0.15s}
+.cc input:focus{border-color:#1a2744}
+.cc input.ok{border-color:#2d7a4f;background:#EAF3DE;color:#085041}
+.cc input.bad{border-color:#c0392b;background:#FCEBEB;color:#791F1F}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.go{background:#1a2744;color:#fff;border:none;padding:9px 18px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:background 0.12s}
+.go:hover{background:#253560}
+.flip-front{text-align:center;cursor:pointer;padding:1.5rem 0;user-select:none}
+.flip-hint{font-size:12px;color:#aaa;margin-top:10px}
+.tbl{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:10px}
+.tr{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:5px 0;font-size:13px}
+.pr{color:#888}
+.fm{font-weight:500}
+.score{text-align:center;padding:1rem 0}
+.sbig{font-size:48px;font-weight:500;color:#1a2744;margin-bottom:4px}
+.ssub{font-size:14px;color:#666;margin-bottom:1rem}
+.mlist{text-align:left;border:1px solid #ddd;border-radius:8px;padding:10px;margin-bottom:1rem}
+.mi{display:flex;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px solid #eee}
+.mi:last-child{border:none}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rc{background:#fff;border:1px solid #ddd;border-radius:8px;padding:9px 12px}
+.rv{font-size:13px;font-weight:500;color:#1a1a1a}
+.re{font-size:11px;color:#666;margin-bottom:4px}
+@media(max-width:480px){.mc-grid,.cg{grid-template-columns:1fr}.tbl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hdr">
+  <h1>Nos Verbes — Drill</h1>
+  <p>53 verbs · présent de l'indicatif</p>
+  <div class="badges">
+    <span class="gbadge g1">Gr. 1 (-ER)</span>
+    <span class="gbadge g2">Gr. 2 (-IR)</span>
+    <span class="gbadge g3">Gr. 3 (irregular)</span>
+    <span class="gbadge gaux">Aux (avoir/être)</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" id="tab-drill-btn" onclick="showTab('drill')">Drill</button>
+  <button class="tab" id="tab-ref-btn" onclick="showTab('ref')">Reference</button>
+</div>
+
+<div id="drill-panel">
+  <div class="row">
+    <span class="lbl">Mode:</span>
+    <button class="btn on" onclick="setMode('mc',this)">Multiple choice</button>
+    <button class="btn" onclick="setMode('conj',this)">Conjugation</button>
+    <button class="btn" onclick="setMode('flip',this)">Flashcard</button>
+  </div>
+  <div class="row" id="filter-row">
+    <span class="lbl">Filter:</span>
+    <button class="btn on" onclick="setFilter('all',this)">All</button>
+    <button class="btn" onclick="setFilter('1',this)">Group 1</button>
+    <button class="btn" onclick="setFilter('2',this)">Group 2</button>
+    <button class="btn" onclick="setFilter('3',this)">Group 3</button>
+    <button class="btn" onclick="setFilter('aux',this)">Aux</button>
+    <button class="btn" onclick="setFilter('irreg',this)">Irregular</button>
+  </div>
+  <div class="pbar-wrap"><div class="pbar" id="pbar"></div></div>
+  <div class="prow"><span id="plabel">Card 1 of 20</span><span class="streak" id="slabel"></span></div>
+  <div id="card-area"></div>
+</div>
+
+<div id="ref-panel" style="display:none">
+  <div class="row">
+    <span class="lbl">Filter:</span>
+    <button class="btn on" onclick="setRefFilter('all',this)">All</button>
+    <button class="btn" onclick="setRefFilter('1',this)">Group 1</button>
+    <button class="btn" onclick="setRefFilter('2',this)">Group 2</button>
+    <button class="btn" onclick="setRefFilter('3',this)">Group 3</button>
+    <button class="btn" onclick="setRefFilter('aux',this)">Aux</button>
+  </div>
+  <div class="ref-grid" id="ref-grid"></div>
+</div>
+
+</div>
+<script>
+var VERBS=[
+{v:'avoir',en:'to have',g:'aux',c:{je:'ai',tu:'as','il/elle':'a',nous:'avons',vous:'avez','ils/elles':'ont'},anc:'ES: tener — totally different! avoir = "avid to have"',use:'Possession, age, sensations, il y a'},
+{v:'être',en:'to be',g:'aux',c:{je:'suis',tu:'es','il/elle':'est',nous:'sommes',vous:'êtes','ils/elles':'sont'},anc:'ES: ser/estar — être covers both!',use:'Profession, nationality, emotions, location'},
+{v:'aller',en:'to go',g:'3',c:{je:'vais',tu:'vas','il/elle':'va',nous:'allons',vous:'allez','ils/elles':'vont'},anc:'ES: ir — "vamos" → "allons" pattern',use:'Travel, outings, Comment ça va?'},
+{v:"s'appeler",en:'to be called',g:'1',c:{je:"m'appelle",tu:"t'appelles",'il/elle':"s'appelle",nous:'nous appelons',vous:'vous appelez','ils/elles':"s'appellent"},anc:'ES: llamarse — reflexive same pattern!',use:"Je m'appelle…"},
+{v:'venir',en:'to come',g:'3',c:{je:'viens',tu:'viens','il/elle':'vient',nous:'venons',vous:'venez','ils/elles':'viennent'},anc:'ES: venir — near-identical!',use:'Origins: Je viens du Brésil'},
+{v:'parler',en:'to speak',g:'1',c:{je:'parle',tu:'parles','il/elle':'parle',nous:'parlons',vous:'parlez','ils/elles':'parlent'},anc:'ES: hablar — -er endings like ES -ar!',use:'Je parle anglais et français'},
+{v:'savoir',en:'to know',g:'3',c:{je:'sais',tu:'sais','il/elle':'sait',nous:'savons',vous:'savez','ils/elles':'savent'},anc:'ES: saber — same meaning!',use:'Je ne sais pas'},
+{v:'répéter',en:'to repeat',g:'1',c:{je:'répète',tu:'répètes','il/elle':'répète',nous:'répétons',vous:'répétez','ils/elles':'répètent'},anc:'ES: repetir — near-identical!',use:'Pouvez-vous répéter?'},
+{v:'épeler',en:'to spell',g:'1',c:{je:'épelle',tu:'épelles','il/elle':'épelle',nous:'épelons',vous:'épelez','ils/elles':'épellent'},anc:'ES: deletrear — different. Think "spell"',use:'Comment épelez-vous votre nom?'},
+{v:'travailler',en:'to work',g:'1',c:{je:'travaille',tu:'travailles','il/elle':'travaille',nous:'travaillons',vous:'travaillez','ils/elles':'travaillent'},anc:'ES: trabajar — same root! -aill- = -aj-',use:"Je travaille à l'hôpital"},
+{v:'manger',en:'to eat',g:'1',c:{je:'mange',tu:'manges','il/elle':'mange',nous:'mangeons',vous:'mangez','ils/elles':'mangent'},anc:'ES: comer — different. nous: mangeons (soft g)',use:'Je mange une pomme tous les matins'},
+{v:'habiter',en:'to live somewhere',g:'1',c:{je:'habite',tu:'habites','il/elle':'habite',nous:'habitons',vous:'habitez','ils/elles':'habitent'},anc:'ES: habitar — same Latin root!',use:"J'habite à Ottawa"},
+{v:'aimer',en:'to like/love',g:'1',c:{je:'aime',tu:'aimes','il/elle':'aime',nous:'aimons',vous:'aimez','ils/elles':'aiment'},anc:'ES: amar — same root!',use:"Preferences, Je t'aime, j'aimerais (ordering)"},
+{v:'faire',en:'to do/make',g:'3',c:{je:'fais',tu:'fais','il/elle':'fait',nous:'faisons',vous:'faites','ils/elles':'font'},anc:'ES: hacer — same dual meaning',use:"Qu'est-ce que tu fais? / Il fait beau"},
+{v:'jouer',en:'to play',g:'1',c:{je:'joue',tu:'joues','il/elle':'joue',nous:'jouons',vous:'jouez','ils/elles':'jouent'},anc:'ES: jugar — same root!',use:'Sports (jouer au), instruments (jouer de)'},
+{v:'écrire',en:'to write',g:'3',c:{je:'écris',tu:'écris','il/elle':'écrit',nous:'écrivons',vous:'écrivez','ils/elles':'écrivent'},anc:'ES: escribir — same root!',use:"Pouvez-vous l'écrire?"},
+{v:'lire',en:'to read',g:'3',c:{je:'lis',tu:'lis','il/elle':'lit',nous:'lisons',vous:'lisez','ils/elles':'lisent'},anc:'ES: leer — same Latin root',use:'Lisez attentivement'},
+{v:'marcher',en:'to walk',g:'1',c:{je:'marche',tu:'marches','il/elle':'marche',nous:'marchons',vous:'marchez','ils/elles':'marchent'},anc:'ES: marchar = to march — FALSE FRIEND!',use:'Je marche pour aller au travail'},
+{v:'courir',en:'to run',g:'3',c:{je:'cours',tu:'cours','il/elle':'court',nous:'courons',vous:'courez','ils/elles':'courent'},anc:"ES: correr — same root!",use:"J'aime courir"},
+{v:'regarder',en:'to watch/look',g:'1',c:{je:'regarde',tu:'regardes','il/elle':'regarde',nous:'regardons',vous:'regardez','ils/elles':'regardent'},anc:'EN: regard = a look/gaze',use:'Je regarde la télé / Regarde!'},
+{v:'chanter',en:'to sing',g:'1',c:{je:'chante',tu:'chantes','il/elle':'chante',nous:'chantons',vous:'chantez','ils/elles':'chantent'},anc:'ES: cantar — same root! ch- vs c-',use:'Elle chante bien'},
+{v:'cuisiner',en:'to cook',g:'1',c:{je:'cuisine',tu:'cuisines','il/elle':'cuisine',nous:'cuisinons',vous:'cuisinez','ils/elles':'cuisinent'},anc:'ES: cocinar — cuisine = kitchen!',use:'Il cuisine pour sa famille'},
+{v:'pratiquer',en:'to practice',g:'1',c:{je:'pratique',tu:'pratiques','il/elle':'pratique',nous:'pratiquons',vous:'pratiquez','ils/elles':'pratiquent'},anc:'ES: practicar — same meaning!',use:'Je pratique mon français'},
+{v:'adorer',en:'to adore/love',g:'1',c:{je:'adore',tu:'adores','il/elle':'adore',nous:'adorons',vous:'adorez','ils/elles':'adorent'},anc:'ES: adorar — identical!',use:"J'adore le thé!"},
+{v:'détester',en:'to hate',g:'1',c:{je:'déteste',tu:'détestes','il/elle':'déteste',nous:'détestons',vous:'détestez','ils/elles':'détestent'},anc:'ES: detestar — identical!',use:'Je déteste le poisson'},
+{v:'apprendre',en:'to learn',g:'3',c:{je:'apprends',tu:'apprends','il/elle':'apprend',nous:'apprenons',vous:'apprenez','ils/elles':'apprennent'},anc:'ES: aprender — near-identical!',use:"J'apprends le français"},
+{v:'dire',en:'to say/tell',g:'3',c:{je:'dis',tu:'dis','il/elle':'dit',nous:'disons',vous:'dites','ils/elles':'disent'},anc:'ES: decir — same root. VOUS DITES (exception!)',use:'Dis-moi / Dites-moi'},
+{v:'se sentir',en:'to feel (emotion)',g:'3',c:{je:'me sens',tu:'te sens','il/elle':'se sent',nous:'nous sentons',vous:'vous sentez','ils/elles':'se sentent'},anc:'ES: sentirse — identical! Reflexive both',use:"Je me sens bien aujourd'hui!"},
+{v:'partir',en:'to leave',g:'3',c:{je:'pars',tu:'pars','il/elle':'part',nous:'partons',vous:'partez','ils/elles':'partent'},anc:'ES: partir — same meaning!',use:'Je pars demain'},
+{v:'vouloir',en:'to want',g:'3',c:{je:'veux',tu:'veux','il/elle':'veut',nous:'voulons',vous:'voulez','ils/elles':'veulent'},anc:'ES: querer — different! Polite: je voudrais',use:"Je voudrais… / Qu'est-ce que tu veux?"},
+{v:'prendre',en:'to take',g:'3',c:{je:'prends',tu:'prends','il/elle':'prend',nous:'prenons',vous:'prenez','ils/elles':'prennent'},anc:'ES: tomar — different. ils prennent: double-n!',use:'Je prends une douche'},
+{v:'mettre',en:'to put/wear',g:'3',c:{je:'mets',tu:'mets','il/elle':'met',nous:'mettons',vous:'mettez','ils/elles':'mettent'},anc:'ES: meter — cognate! mettre/meter',use:'Je mets mon manteau'},
+{v:'acheter',en:'to buy',g:'1',c:{je:'achète',tu:'achètes','il/elle':'achète',nous:'achetons',vous:'achetez','ils/elles':'achètent'},anc:'ES: comprar — different. Accent shifts!',use:'Shopping'},
+{v:'neiger',en:'to snow',g:'1',c:{'il/elle':'neige'},anc:'ES: nevar — same root! Impersonal only',use:"Il neige beaucoup aujourd'hui!"},
+{v:'pleuvoir',en:'to rain',g:'3',c:{'il/elle':'pleut'},anc:'ES: llover — different. Impersonal only',use:'Il pleut à Toronto'},
+{v:'ajouter',en:'to add',g:'1',c:{je:'ajoute',tu:'ajoutes','il/elle':'ajoute',nous:'ajoutons',vous:'ajoutez','ils/elles':'ajoutent'},anc:'ES: agregar — different. EN: adjoin',use:'Ajoutez du sel'},
+{v:'porter',en:'to wear/carry',g:'1',c:{je:'porte',tu:'portes','il/elle':'porte',nous:'portons',vous:'portez','ils/elles':'portent'},anc:'ES: portar — cognate!',use:'Je porte une robe rose'},
+{v:'écouter',en:'to listen',g:'1',c:{je:'écoute',tu:'écoutes','il/elle':'écoute',nous:'écoutons',vous:'écoutez','ils/elles':'écoutent'},anc:'ES: escuchar — same root!',use:'Écoute!'},
+{v:'arriver',en:'to arrive',g:'1',c:{je:'arrive',tu:'arrives','il/elle':'arrive',nous:'arrivons',vous:'arrivez','ils/elles':'arrivent'},anc:'ES: llegar — different. EN: arrive = cognate',use:"J'arrive à la maison à 17h"},
+{v:'finir',en:'to finish',g:'2',c:{je:'finis',tu:'finis','il/elle':'finit',nous:'finissons',vous:'finissez','ils/elles':'finissent'},anc:'ES: terminar — different. Gr.2 adds -iss-!',use:'Group 2 model verb'},
+{v:'mélanger',en:'to mix',g:'1',c:{je:'mélange',tu:'mélanges','il/elle':'mélange',nous:'mélangeons',vous:'mélangez','ils/elles':'mélangent'},anc:'ES: mezclar — different. nous: mélangeons (soft g)',use:'Mélange le beurre et la farine'},
+{v:'verser',en:'to pour',g:'1',c:{je:'verse',tu:'verses','il/elle':'verse',nous:'versons',vous:'versez','ils/elles':'versent'},anc:'ES: verter — same root!',use:'Verse le lait dans le bol'},
+{v:'perdre',en:'to lose',g:'3',c:{je:'perds',tu:'perds','il/elle':'perd',nous:'perdons',vous:'perdez','ils/elles':'perdent'},anc:'ES: perder — identical!',use:'Je perds patience'},
+{v:'coûter',en:'to cost',g:'1',c:{je:'coûte',tu:'coûtes','il/elle':'coûte',nous:'coûtons',vous:'coûtez','ils/elles':'coûtent'},anc:'ES: costar — same root!',use:'Combien ça coûte?'},
+{v:'espérer',en:'to hope',g:'1',c:{je:'espère',tu:'espères','il/elle':'espère',nous:'espérons',vous:'espérez','ils/elles':'espèrent'},anc:'ES: esperar — identical!',use:"J'espère que oui"},
+{v:'devoir',en:'must/have to',g:'3',c:{je:'dois',tu:'dois','il/elle':'doit',nous:'devons',vous:'devez','ils/elles':'doivent'},anc:'ES: deber — same meaning!',use:'Je dois travailler'},
+{v:'décrire',en:'to describe',g:'3',c:{je:'décris',tu:'décris','il/elle':'décrit',nous:'décrivons',vous:'décrivez','ils/elles':'décrivent'},anc:'ES: describir — same root! Like écrire',use:'Décrivez votre famille'},
+{v:'falloir',en:'must (impersonal)',g:'3',c:{'il/elle':'faut'},anc:'ES: hacer falta — Il faut = it is necessary',use:'Il faut que…'},
+{v:'choisir',en:'to choose',g:'2',c:{je:'choisis',tu:'choisis','il/elle':'choisit',nous:'choisissons',vous:'choisissez','ils/elles':'choisissent'},anc:'ES: elegir — different. Gr.2 adds -iss-',use:'Choisissez votre option'},
+{v:'répondre',en:'to answer',g:'3',c:{je:'réponds',tu:'réponds','il/elle':'répond',nous:'répondons',vous:'répondez','ils/elles':'répondent'},anc:'ES: responder — same root!',use:'Répondez aux questions'},
+{v:'passer',en:'to pass/spend time',g:'1',c:{je:'passe',tu:'passes','il/elle':'passe',nous:'passons',vous:'passez','ils/elles':'passent'},anc:'ES: pasar — identical!',use:"Je passe la soirée chez moi"},
+{v:'se rendre',en:'to get somewhere',g:'3',c:{je:'me rends',tu:'te rends','il/elle':'se rend',nous:'nous rendons',vous:'vous rendez','ils/elles':'se rendent'},anc:'ES: dirigirse — reflexive of rendre',use:'Je me rends au travail'},
+{v:'conduire',en:'to drive',g:'3',c:{je:'conduis',tu:'conduis','il/elle':'conduit',nous:'conduisons',vous:'conduisez','ils/elles':'conduisent'},anc:'ES: conducir — identical!',use:"Je conduis jusqu'au bureau"}
+];
+
+var mode='mc',filter='all',queue=[],idx=0,score=0,streak=0,missed=[],answered=false,flipped=false,refFilter='all';
+
+function gbadge(g){var m={aux:'<span class="gbadge gaux">Aux</span>','1':'<span class="gbadge g1">Gr. 1</span>','2':'<span class="gbadge g2">Gr. 2</span>','3':'<span class="gbadge g3">Gr. 3</span>'};return m[g]||'';}
+
+function getPool(){
+  if(filter==='all')return VERBS;
+  if(filter==='irreg')return VERBS.filter(function(v){return v.g==='3'||v.g==='aux';});
+  return VERBS.filter(function(v){return v.g===filter;});
+}
+
+function shu(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+
+function buildQueue(){
+  var pool=getPool();
+  queue=shu(pool).slice(0,Math.min(20,pool.length));
+  idx=0;score=0;streak=0;missed=[];answered=false;flipped=false;
+  render();
+}
+
+function updProg(){
+  var total=queue.length;
+  var pct=total?Math.round((Math.min(idx,total)/total)*100):0;
+  document.getElementById('pbar').style.width=pct+'%';
+  document.getElementById('plabel').textContent='Card '+(Math.min(idx+1,total))+' of '+total;
+  document.getElementById('slabel').textContent=streak>=3?streak+' in a row!':streak>=1?streak+' streak':'';
+}
+
+function render(){
+  if(idx>=queue.length){showScore();return;}
+  updProg();
+  var v=queue[idx];
+  if(mode==='mc')renderMC(v);
+  else if(mode==='conj')renderConj(v);
+  else renderFlip(v);
+}
+
+function renderMC(v){
+  answered=false;
+  var others=VERBS.filter(function(x){return x.v!==v.v;});
+  var dist=shu(others).slice(0,3).map(function(x){return x.en;});
+  var opts=shu([v.en].concat(dist));
+  var html='<div class="card">';
+  html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'+gbadge(v.g)+'</div>';
+  html+='<div class="vbig">'+v.v+'</div>';
+  html+='<div class="ven">'+v.use+'</div>';
+  html+='<div class="anc">'+v.anc+'</div>';
+  html+='<div style="font-size:14px;margin-bottom:4px;margin-top:4px">What does <strong>'+v.v+'</strong> mean?</div>';
+  html+='<div class="mc-grid">';
+  opts.forEach(function(o){
+    var safe=o.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    var safeCorrect=v.en.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    html+='<button class="mc-opt" onclick="checkMC(this,\''+safe+'\',\''+safeCorrect+'\')">'+o+'</button>';
+  });
+  html+='</div><div id="mcfb"></div></div>';
+  document.getElementById('card-area').innerHTML=html;
+}
+
+function checkMC(btn,chosen,correct){
+  if(answered)return;answered=true;
+  document.querySelectorAll('.mc-opt').forEach(function(b){b.disabled=true;});
+  var v=queue[idx];
+  if(chosen===correct){
+    btn.className='mc-opt good';score++;streak++;
+    document.getElementById('mcfb').innerHTML='<div class="fb good">Bien! '+v.anc+'</div>';
+  } else {
+    btn.className='mc-opt bad';streak=0;missed.push(v);
+    document.querySelectorAll('.mc-opt').forEach(function(b){if(b.textContent===correct)b.className='mc-opt good';});
+    document.getElementById('mcfb').innerHTML='<div class="fb bad">'+v.v+' = '+correct+'. '+v.anc+'</div>';
+  }
+  updProg();
+  setTimeout(function(){idx++;render();},1700);
+}
+
+function renderConj(v){
+  answered=false;
+  var pairs=Object.entries(v.c);
+  var html='<div class="card">';
+  html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'+gbadge(v.g)+'</div>';
+  html+='<div class="vbig">'+v.v+' <span style="font-size:15px;font-weight:400;color:#888">'+v.en+'</span></div>';
+  html+='<div class="anc" style="margin:6px 0">'+v.anc+'</div>';
+  html+='<div class="use-line">'+v.use+'</div>';
+  html+='<div class="cg">';
+  pairs.forEach(function(pf){
+    var p=pf[0],f=pf[1];
+    var sid='ci_'+p.replace(/[^a-z]/gi,'_');
+    html+='<div class="cc"><label>'+p+'</label><input id="'+sid+'" data-correct="'+f+'" placeholder="" /></div>';
+  });
+  html+='</div>';
+  html+='<div class="brow"><button class="go" onclick="checkConj()">Check</button><button class="btn" onclick="revealConj()">Reveal</button></div>';
+  html+='<div id="conjfb"></div></div>';
+  document.getElementById('card-area').innerHTML=html;
+  var first=document.querySelector('.cc input');
+  if(first)first.focus();
+  document.querySelectorAll('.cc input').forEach(function(inp){
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')checkConj();});
+  });
+}
+
+function checkConj(){
+  if(answered)return;answered=true;
+  var v=queue[idx];var correct=0,total=0;
+  var bare=function(s){return s.replace(/[éèêëàâîïôûùü]/g,function(c){return{é:'e',è:'e',ê:'e',ë:'e',à:'a',â:'a',î:'i',ï:'i',ô:'o',û:'u',ù:'u',ü:'u'}[c]||c;});};
+  document.querySelectorAll('.cc input').forEach(function(inp){
+    total++;
+    var user=inp.value.trim().toLowerCase(),ans=inp.dataset.correct.toLowerCase();
+    if(user===ans||bare(user)===bare(ans)){inp.className='ok';correct++;}
+    else{inp.className='bad';inp.value=inp.dataset.correct;}
+  });
+  var pct=total?Math.round((correct/total)*100):0;
+  if(pct===100){score++;streak++;}else{streak=0;missed.push(v);}
+  document.getElementById('conjfb').innerHTML='<div class="fb '+(pct>=80?'good':'bad')+'">'+pct+'% ('+correct+'/'+total+'). '+v.anc+'</div>';
+  updProg();
+  setTimeout(function(){idx++;render();},2200);
+}
+
+function revealConj(){
+  answered=true;streak=0;missed.push(queue[idx]);
+  document.querySelectorAll('.cc input').forEach(function(inp){inp.value=inp.dataset.correct;inp.className='ok';});
+  document.getElementById('conjfb').innerHTML='<div class="fb bad">Revealed. '+queue[idx].anc+'</div>';
+  updProg();
+  setTimeout(function(){idx++;render();},2000);
+}
+
+function renderFlip(v){
+  flipped=false;
+  var html='<div class="card flip-front" onclick="doFlip()">';
+  html+='<div style="font-size:12px;color:#aaa;margin-bottom:12px">Tap to reveal</div>';
+  html+='<div class="vbig" style="font-size:36px;margin-bottom:10px">'+v.v+'</div>';
+  html+=gbadge(v.g);
+  html+='<div class="flip-hint">tap to flip</div></div>';
+  document.getElementById('card-area').innerHTML=html;
+}
+
+function doFlip(){
+  if(flipped)return;flipped=true;
+  var v=queue[idx];
+  var pairs=Object.entries(v.c);
+  var rows=pairs.map(function(pf){return '<div class="tr"><span class="pr">'+pf[0]+'</span><span class="fm">'+pf[1]+'</span></div>';}).join('');
+  var html='<div class="card">';
+  html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'+gbadge(v.g)+'</div>';
+  html+='<div class="vbig">'+v.v+' = '+v.en+'</div>';
+  html+='<div class="anc" style="margin:8px 0">'+v.anc+'</div>';
+  html+='<div class="use-line">'+v.use+'</div>';
+  html+='<div class="tbl">'+rows+'</div>';
+  html+='<div class="brow" style="margin-top:14px"><button class="go" onclick="markFlip(true)">✓ Got it</button><button class="btn" onclick="markFlip(false)">✗ Missed</button></div>';
+  html+='</div>';
+  document.getElementById('card-area').innerHTML=html;
+}
+
+function markFlip(ok){
+  if(ok){score++;streak++;}else{streak=0;missed.push(queue[idx]);}
+  updProg();idx++;render();
+}
+
+function showScore(){
+  var total=queue.length,pct=Math.round((score/total)*100);
+  var uniq={};missed.forEach(function(m){uniq[m.v]=m;});
+  var mkeys=Object.keys(uniq);
+  var mhtml=mkeys.length?'<div class="mlist"><div style="font-size:12px;color:#888;margin-bottom:6px;font-weight:500">Missed verbs:</div>'+mkeys.map(function(k){var vd=uniq[k];return '<div class="mi"><span style="font-weight:500">'+vd.v+'</span><span style="color:#888">'+vd.en+'</span></div>';}).join('')+'</div>':'';
+  var msg=pct===100?'<div class="fb good" style="margin-bottom:1rem">Parfait! Excellent work!</div>':pct>=70?'<div class="fb good" style="margin-bottom:1rem">Très bien! Keep going!</div>':'<div class="fb bad" style="margin-bottom:1rem">Keep practicing!</div>';
+  var html='<div class="card score"><div class="sbig">'+pct+'%</div><div class="ssub">'+score+' / '+total+' correct</div>'+msg+mhtml;
+  html+='<div class="brow" style="justify-content:center">';
+  if(mkeys.length)html+='<button class="go" onclick="retryMissed()">Retry missed</button>';
+  html+='<button class="btn" onclick="buildQueue()">New round</button></div></div>';
+  document.getElementById('card-area').innerHTML=html;
+  document.getElementById('pbar').style.width='100%';
+  document.getElementById('plabel').textContent='Done!';
+  document.getElementById('slabel').textContent='';
+}
+
+function retryMissed(){
+  var uniq={};missed.forEach(function(m){uniq[m.v]=m;});
+  queue=shu(Object.values(uniq));
+  idx=0;score=0;streak=0;missed=[];answered=false;render();
+}
+
+function setMode(m,btn){
+  mode=m;
+  document.querySelectorAll('#drill-panel .row:first-child .btn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');buildQueue();
+}
+
+function setFilter(f,btn){
+  filter=f;
+  document.getElementById('filter-row').querySelectorAll('.btn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');buildQueue();
+}
+
+function showTab(t){
+  document.getElementById('drill-panel').style.display=t==='drill'?'':'none';
+  document.getElementById('ref-panel').style.display=t==='ref'?'':'none';
+  document.getElementById('tab-drill-btn').className='tab'+(t==='drill'?' on':'');
+  document.getElementById('tab-ref-btn').className='tab'+(t==='ref'?' on':'');
+  if(t==='ref')renderRef();
+}
+
+function setRefFilter(f,btn){
+  refFilter=f;
+  document.querySelectorAll('#ref-panel .row .btn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');renderRef();
+}
+
+function renderRef(){
+  var pool=refFilter==='all'?VERBS:VERBS.filter(function(v){return v.g===refFilter;});
+  document.getElementById('ref-grid').innerHTML=pool.map(function(v){
+    return '<div class="rc"><div class="rv">'+v.v+'</div><div class="re">'+v.en+'</div>'+gbadge(v.g)+'</div>';
+  }).join('');
+}
+
+buildQueue();
+</script>
+</body>
+</html>
